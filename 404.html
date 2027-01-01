@@ -23,8 +23,12 @@ a:hover{text-decoration-color:var(--amber)}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 ::selection{background:var(--amber);color:var(--bg)}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:var(--pad)}
-nav{padding-block:22px;font:14px var(--mono)}
-nav a{text-decoration-color:transparent;display:inline-block;padding:8px 0}
+nav{max-width:1180px;margin:0 auto;padding:22px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:20px;font:14px/1.65 var(--mono);color:var(--ink)}
+nav a{color:inherit;text-decoration-color:transparent;padding:8px 0;display:inline-block}
+nav a:hover{text-decoration-color:var(--amber)}
+nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none;color:var(--body)}
+nav li{margin:0}
+@media (max-width:520px){nav ul li:not(:last-child){display:none}}
 h1{font-size:clamp(40px,7.4vw,92px);line-height:1.04;letter-spacing:-.025em;padding-top:clamp(40px,7vw,88px)}
 h1 span{display:block}
 h1 span+span{color:var(--amber)}
@@ -47,10 +51,15 @@ footer{margin-top:clamp(64px,9vw,112px);padding-block:28px 40px;border-top:1px s
 </style>
 </head>
 <body>
-<header class="wrap">
- <nav aria-label="Main"><a href="/">john.ament.ws</a></nav>
+<header>
+ <nav aria-label="Main">
+  <a href="/">john.ament.ws</a>
+  <ul><li><a href="/#work">How I work</a></li><li><a href="/#built">Built</a></li><li><a href="/#source">Open source</a></li><li><a href="/#career">Career</a></li><li><a href="/#contact">Contact</a></li></ul>
+ </nav>
+ <div class="wrap">
  <h1><span>Build the system.</span> <span>Lose the page.</span></h1>
  <p class="lede">Error 404. I've spent 20 years building software, and you've found the one feature I didn't ship.</p>
+ </div>
 </header>
 <svg class="flow" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
  <path class="in" d="M0 60H470"/>
